@@ -435,3 +435,72 @@ UPDATE Equipamento
 SET quantidadeEstoque = quantidadeEstoque - 1
 WHERE nomeEquipamento = 'Guarda Sol G';
 ``
+-- 10) Clientes e contatos (email + celular) em ordem alfabética
+SELECT nomeCliente, email 
+
+FROM Cliente 
+
+ORDER BY nomeCliente ASC;
+ -- 11) Funcionários e contatos
+SELECT nomeFuncionario, celular 
+
+FROM Funcionario 
+
+ORDER BY nomeFuncionario ASC;
+ -- 12) Aluguéis (mais antigo → mais novo)
+SELECT * FROM Aluguel 
+
+ORDER BY dataHoraRetirada ASC;
+ -- 13) Clientes da Baixada Santista
+SELECT nomeCliente, cidade, estado 
+
+FROM Cliente 
+
+WHERE cidade IN ('Santos', 'São Vicente', 'Praia Grande', 'Cubatão') 
+
+ORDER BY nomeCliente ASC;
+ -- 14) Produtos e estoque (maior → menor)
+SELECT nomeEquipamento, qtd 
+
+FROM Equipamento 
+
+ORDER BY qtd DESC;
+ -- 15) Clientes que moram em casa
+SELECT nomeCliente, cidade, estado 
+
+FROM Cliente 
+
+WHERE complemento IS NULL 
+
+ORDER BY nomeCliente ASC;
+ -- 16) Clientes fora do estado de SP
+SELECT nomeCliente, estado 
+
+FROM Cliente 
+
+WHERE estado != 'SP';
+ -- 17) Clientes que começam com A
+SELECT nomeCliente 
+
+FROM Cliente 
+
+WHERE nomeCliente LIKE 'A%';
+ 
+-- 18) Clientes que começam com M e vivem em PE
+SELECT * FROM Cliente 
+
+WHERE nomeCliente LIKE 'M%' AND estado = 'PE';
+ -- 19) Apenas as cadeiras (maior → menor)
+SELECT nomeEquipamento, qtd 
+
+FROM Equipamento 
+
+WHERE nomeEquipamento LIKE '%Cadeira%' 
+
+ORDER BY qtd DESC;
+ -- 20) Aluguéis entre 25/12 e 31/12/2024 (cronológico)
+SELECT * FROM Aluguel 
+
+WHERE dataHoraRetirada BETWEEN '2024-12-25 00:00:00' AND '2024-12-31 23:59:59' 
+
+ORDER BY dataHoraRetirada ASC;
